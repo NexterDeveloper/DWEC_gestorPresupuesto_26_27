@@ -37,6 +37,15 @@ function mostrarGastoWeb(idElemento, gasto) {
     });
     divGasto.append(divEtiquetas);
 
+    let botonEditar = document.createElement('button');
+    botonEditar.type = 'button';
+    botonEditar.classList.add('gasto-editar');
+    botonEditar.textContent = 'Editar';
+    let manejadorEditar = new EditarHandle();
+    manejadorEditar.gasto = gasto;
+    botonEditar.addEventListener('click', manejadorEditar);
+    divGasto.append(botonEditar);
+
     elemento.append(divGasto);
 }
 
@@ -102,6 +111,21 @@ function nuevoGastoWeb() {
 document.getElementById('anyadirgasto').addEventListener('click', nuevoGastoWeb);
 
 document.getElementById('actualizarpresupuesto').addEventListener('click', actualizarPresupuestoWeb);
+
+function EditarHandle() {
+    this.handleEvent = function (evento) {
+        let descripcion = prompt('Descripción del gasto:', this.gasto.descripcion);
+        let valor = Number(prompt('Valor del gasto:', this.gasto.valor));
+        let fecha = prompt('Fecha del gasto (yyyy-mm-dd):', new Date(this.gasto.fecha).toISOString().slice(0, 10));
+        let etiquetas = prompt('Etiquetas separadas por comas:', this.gasto.etiquetas.join(',')).split(',');
+
+        this.gasto.actualizarDescripcion(descripcion);
+        this.gasto.actualizarValor(valor);
+        this.gasto.actualizarFecha(fecha);
+        this.gasto.anyadirEtiquetas(...etiquetas);
+        repintar();
+    };
+}
 
 export {
     mostrarDatoEnId,
