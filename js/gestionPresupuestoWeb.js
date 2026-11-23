@@ -33,6 +33,12 @@ function mostrarGastoWeb(idElemento, gasto) {
         let span = document.createElement('span');
         span.classList.add('gasto-etiquetas-etiqueta');
         span.textContent = etiqueta;
+
+        let manejadorEtiqueta = new BorrarEtiquetasHandle();
+        manejadorEtiqueta.gasto = gasto;
+        manejadorEtiqueta.etiqueta = etiqueta;
+        span.addEventListener('click', manejadorEtiqueta);
+
         divEtiquetas.append(span);
     });
     divGasto.append(divEtiquetas);
@@ -139,6 +145,13 @@ function EditarHandle() {
 function BorrarHandle() {
     this.handleEvent = function (evento) {
         gp.borrarGasto(this.gasto.id);
+        repintar();
+    };
+}
+
+function BorrarEtiquetasHandle() {
+    this.handleEvent = function (evento) {
+        this.gasto.borrarEtiquetas(this.etiqueta);
         repintar();
     };
 }
