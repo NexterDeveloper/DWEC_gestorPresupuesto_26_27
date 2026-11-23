@@ -88,6 +88,19 @@ function actualizarPresupuestoWeb() {
     repintar();
 }
 
+function nuevoGastoWeb() {
+    let descripcion = prompt('Descripción del gasto:');
+    let valor = Number(prompt('Valor del gasto:'));
+    let fecha = prompt('Fecha del gasto (yyyy-mm-dd):');
+    let etiquetas = prompt('Etiquetas separadas por comas:').split(',');
+
+    let gasto = new gp.CrearGasto(descripcion, valor, fecha, ...etiquetas);
+    gp.anyadirGasto(gasto);
+    repintar();
+}
+
+document.getElementById('anyadirgasto').addEventListener('click', nuevoGastoWeb);
+
 document.getElementById('actualizarpresupuesto').addEventListener('click', actualizarPresupuestoWeb);
 
 export {
