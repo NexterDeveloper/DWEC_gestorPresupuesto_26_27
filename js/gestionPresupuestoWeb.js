@@ -46,6 +46,15 @@ function mostrarGastoWeb(idElemento, gasto) {
     botonEditar.addEventListener('click', manejadorEditar);
     divGasto.append(botonEditar);
 
+    let botonBorrar = document.createElement('button');
+    botonBorrar.type = 'button';
+    botonBorrar.classList.add('gasto-borrar');
+    botonBorrar.textContent = 'Borrar';
+    let manejadorBorrar = new BorrarHandle();
+    manejadorBorrar.gasto = gasto;
+    botonBorrar.addEventListener('click', manejadorBorrar);
+    divGasto.append(botonBorrar);
+
     elemento.append(divGasto);
 }
 
@@ -123,6 +132,13 @@ function EditarHandle() {
         this.gasto.actualizarValor(valor);
         this.gasto.actualizarFecha(fecha);
         this.gasto.anyadirEtiquetas(...etiquetas);
+        repintar();
+    };
+}
+
+function BorrarHandle() {
+    this.handleEvent = function (evento) {
+        gp.borrarGasto(this.gasto.id);
         repintar();
     };
 }
