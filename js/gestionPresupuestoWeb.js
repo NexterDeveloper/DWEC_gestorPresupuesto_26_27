@@ -2,9 +2,7 @@
 
 function mostrarDatoEnId(idElemento, valor) {
     let elemento = document.getElementById(idElemento);
-    let p = document.createElement('p');
-    p.textContent = valor;
-    elemento.append(p);
+    elemento.textContent = valor;
 }
 
 function mostrarGastoWeb(idElemento, gasto) {
