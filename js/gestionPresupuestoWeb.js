@@ -82,6 +82,14 @@ function repintar() {
     });
 }
 
+function actualizarPresupuestoWeb() {
+    let presupuesto = Number(prompt('Introduce el nuevo presupuesto:'));
+    gp.actualizarPresupuesto(presupuesto);
+    repintar();
+}
+
+document.getElementById('actualizarpresupuesto').addEventListener('click', actualizarPresupuestoWeb);
+
 export {
     mostrarDatoEnId,
     mostrarGastoWeb,
