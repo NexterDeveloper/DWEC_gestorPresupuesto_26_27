@@ -1,4 +1,5 @@
 "use strict";
+import * as gp from './gestionPresupuesto.js';
 
 function mostrarDatoEnId(idElemento, valor) {
     let elemento = document.getElementById(idElemento);
@@ -68,6 +69,17 @@ function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo) {
     });
 
     elemento.append(divAgrupacion);
+}
+
+function repintar() {
+    mostrarDatoEnId('presupuesto', gp.mostrarPresupuesto());
+    mostrarDatoEnId('gastos-totales', gp.calcularTotalGastos());
+    mostrarDatoEnId('balance-total', gp.calcularBalance());
+
+    document.getElementById('listado-gastos-completo').innerHTML = '';
+    gp.listarGastos().forEach(gasto => {
+        mostrarGastoWeb('listado-gastos-completo', gasto);
+    });
 }
 
 export {
