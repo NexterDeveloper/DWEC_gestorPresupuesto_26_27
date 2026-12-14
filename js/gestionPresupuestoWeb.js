@@ -143,6 +143,19 @@ function CancelarHandle() {
     };
 }
 
+function GuardarEdicionHandle() {
+    this.handleEvent = function (evento) {
+        evento.preventDefault();
+        let form = evento.currentTarget;
+        this.gasto.actualizarDescripcion(form.elements.descripcion.value);
+        this.gasto.actualizarValor(Number(form.elements.valor.value));
+        this.gasto.actualizarFecha(form.elements.fecha.value);
+        this.gasto.etiquetas = form.elements.etiquetas.value
+            .split(',').map(e => e.trim()).filter(e => e !== '');
+        repintar();
+    };
+}
+
 function EditarHandle() {
     this.handleEvent = function (evento) {
         let descripcion = prompt('Descripción del gasto:', this.gasto.descripcion);
