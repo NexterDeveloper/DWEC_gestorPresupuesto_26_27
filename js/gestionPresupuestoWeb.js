@@ -136,6 +136,13 @@ document.getElementById('anyadirgasto').addEventListener('click', nuevoGastoWeb)
 
 document.getElementById('actualizarpresupuesto').addEventListener('click', actualizarPresupuestoWeb);
 
+function CancelarHandle() {
+    this.handleEvent = function (evento) {
+        this.formulario.remove();
+        this.boton.removeAttribute('disabled');
+    };
+}
+
 function EditarHandle() {
     this.handleEvent = function (evento) {
         let descripcion = prompt('Descripción del gasto:', this.gasto.descripcion);
