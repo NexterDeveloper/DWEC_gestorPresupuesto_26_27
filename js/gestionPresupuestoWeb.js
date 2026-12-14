@@ -156,6 +156,36 @@ function GuardarEdicionHandle() {
     };
 }
 
+function nuevoGastoWebFormulario(evento) {
+    let plantillaFormulario = document.getElementById('formulario-template').content.cloneNode(true);
+    let formulario = plantillaFormulario.querySelector('form');
+
+    formulario.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        let form = evento.currentTarget;
+        let etiquetas = form.elements.etiquetas.value
+            .split(',').map(e => e.trim()).filter(e => e !== '');
+        let gasto = new gp.CrearGasto(
+            form.elements.descripcion.value,
+            Number(form.elements.valor.value),
+            form.elements.fecha.value,
+            ...etiquetas
+        );
+        gp.anyadirGasto(gasto);
+        repintar();
+        form.remove();
+        document.getElementById('anyadirgasto-formulario').removeAttribute('disabled');
+    });
+
+    let manejadorCancelar = new CancelarHandle();
+    manejadorCancelar.formulario = formulario;
+    manejadorCancelar.boton = document.getElementById('anyadirgasto-formulario');
+    formulario.querySelector('button.cancelar').addEventListener('click', manejadorCancelar);
+
+    document.getElementById('anyadirgasto-formulario').setAttribute('disabled', '');
+    document.getElementById('controlesprincipales').append(plantillaFormulario);
+}
+
 function EditarHandle() {
     this.handleEvent = function (evento) {
         let descripcion = prompt('Descripción del gasto:', this.gasto.descripcion);
