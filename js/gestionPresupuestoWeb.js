@@ -242,6 +242,8 @@ function BorrarEtiquetasHandle() {
     };
 }
 
+document.getElementById('anyadirgasto-formulario').addEventListener('click', nuevoGastoWebFormulario);
+
 export {
     mostrarDatoEnId,
     mostrarGastoWeb,
