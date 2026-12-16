@@ -186,6 +186,33 @@ function nuevoGastoWebFormulario(evento) {
     document.getElementById('controlesprincipales').append(plantillaFormulario);
 }
 
+function EditarHandleFormulario() {
+    this.handleEvent = function (evento) {
+        let botonEditar = evento.currentTarget;
+        let gasto = this.gasto;
+
+        let plantillaFormulario = document.getElementById('formulario-template').content.cloneNode(true);
+        let formulario = plantillaFormulario.querySelector('form');
+
+        formulario.elements.descripcion.value = gasto.descripcion;
+        formulario.elements.valor.value = gasto.valor;
+        formulario.elements.fecha.value = new Date(gasto.fecha).toISOString().slice(0, 10);
+        formulario.elements.etiquetas.value = gasto.etiquetas.join(',');
+
+        let manejadorGuardar = new GuardarEdicionHandle();
+        manejadorGuardar.gasto = gasto;
+        formulario.addEventListener('submit', manejadorGuardar);
+
+        let manejadorCancelar = new CancelarHandle();
+        manejadorCancelar.formulario = formulario;
+        manejadorCancelar.boton = botonEditar;
+        formulario.querySelector('button.cancelar').addEventListener('click', manejadorCancelar);
+
+        botonEditar.setAttribute('disabled', '');
+        botonEditar.parentNode.append(plantillaFormulario);
+    };
+}
+
 function EditarHandle() {
     this.handleEvent = function (evento) {
         let descripcion = prompt('Descripción del gasto:', this.gasto.descripcion);
